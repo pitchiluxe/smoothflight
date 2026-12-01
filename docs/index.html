@@ -15,7 +15,19 @@
   p { margin: 0; color: #94a3bd; }
   .gold { color: #e7c27a; }
 
-  /* Header */
+  /* User manual section */
+  .manual-included { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; margin-bottom: 26px; }
+  .manual-included ul { margin: 12px 0 0; padding-left: 20px; color: #b8c4d8; }
+  .manual-included li { margin: 6px 0; }
+  .manual-included li b { color: #edf2fa; }
+  .manual-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .manual-steps ol { margin: 12px 0 0; padding-left: 20px; color: #b8c4d8; }
+  .manual-steps li { margin: 7px 0; }
+  .manual-steps kbd { padding: 1px 6px; border: 1px solid #304462; border-bottom-width: 2px; border-radius: 5px; background: #18243b; color: #edf2fa; font: 13px Consolas, monospace; }
+  .manual-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
+  .manual-cta p { margin-left: 6px; }
+  .included-tag { display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: rgba(62, 217, 160, .14); color: #3ed9a0; font-size: 12px; font-weight: 700; }
+  @media (max-width: 900px) { .manual-included, .manual-steps { grid-template-columns: 1fr; } }  /* Header */
   header { position: sticky; top: 0; z-index: 10; background: rgba(12, 20, 37, .86); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(115, 143, 189, .16); }
   header .wrap { display: flex; align-items: center; height: 66px; }
   .brand { display: flex; align-items: center; margin-right: auto; text-decoration: none; }
@@ -146,7 +158,7 @@
   <div class="wrap">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true">&#x2708;&#xFE0E;</span><span class="name">Smooth<b>Flight</b></span></a>
     <nav aria-label="Site">
-      <a href="#sims">Simulators</a><a href="#features">Features</a><a href="#mission">Mission</a><a href="#gallery">Screenshots</a><a href="#pilot-log">Pilot log</a><a href="#memory">Memory guard</a><a href="#faq">FAQ</a><a href="manual.html">Manual</a>
+      <a href="#sims">Simulators</a><a href="#features">Features</a><a href="#mission">Mission</a><a href="#gallery">Screenshots</a><a href="#pilot-log">Pilot log</a><a href="#memory">Memory guard</a><a href="#manual">Manual</a><a href="#faq">FAQ</a>
       <a class="btn primary" href="https://smoothflights.vercel.app/va">SmoothFlight VA</a>
     </nav>
   </div>
@@ -156,7 +168,7 @@
   <div class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <span class="eyebrow"><i></i> Version <span class="js-version">2.6.2</span> &middot; free</span>
+        <span class="eyebrow"><i></i> Version <span class="js-version">2.6.3</span> &middot; free</span>
         <h1>Smoother flights in <span class="gold">X-Plane 12</span> and <span class="gold">MSFS</span>.</h1>
         <p class="lead">An in-sim performance dashboard, a smart scenery launcher and a memory guard that helps stop out-of-memory crashes. One design, both simulators.</p>
         <div class="cta">
@@ -169,6 +181,70 @@
     </div>
   </div>
 
+  <section id="manual" class="band">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="kicker">User manual</span><h2>One download. Everything included.</h2><p>Download SmoothFlight once and run its installer: the launcher, the companion, the in-sim panels and the SmoothFlight CM camera are all installed together. There is nothing else to install. Here is how to get started, and the <a href="manual.html">full manual</a> has every tool with pictures.</p></div>
+      <div class="manual-included">
+        <article class="card reveal">
+          <h3>MSFS 2020 / 2024 download</h3>
+          <ul>
+            <li><b>Package launcher</b> - picks your Community packages, keeps them on your SSD, starts the sim.<span class="included-tag">Included</span></li>
+            <li><b>SmoothFlight panel</b> - FPS, ATC radio, online traffic, checklists, charts, AI instructor, pilot log.<span class="included-tag">Included</span></li>
+            <li><b>SmoothFlight CM camera</b> - its toolbar button and the camera engine are installed automatically and start with the sim. No separate download.<span class="included-tag">Included</span></li>
+            <li><b>SmoothFlight VA liveries</b> - installed from the launcher's <b>VA Liveries</b> button, only for the aircraft you own.<span class="included-tag">From the launcher</span></li>
+            <li><b>The manual</b> - in the download and on this site.<span class="included-tag">Included</span></li>
+            <li><b>Local AI: <a href="https://ollama.com/download/windows">Ollama</a></b> - free, runs privately on your PC and powers the AI Instructor, pilot-log remarks, AI ReShade presets and airport briefings. Install it with the launcher's <b>AI (Ollama)</b> button.<span class="included-tag">Free, optional</span></li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <h3>X-Plane 12 download</h3>
+          <ul>
+            <li><b>SmoothFlight plug-in</b> - the dashboard inside X-Plane.<span class="included-tag">Included</span></li>
+            <li><b>Companion and package launcher</b> - scenery packs on and off, profiles.<span class="included-tag">Included</span></li>
+            <li><b>The manual</b>.<span class="included-tag">Included</span></li>
+            <li><b>Local AI: <a href="https://ollama.com/download/windows">Ollama</a></b> - for the AI Instructor and pilot-log remarks. One click with the launcher's <b>AI (Ollama)</b> button.<span class="included-tag">Free, optional</span></li>
+          </ul>
+          <p style="margin-top:14px">SmoothFlight CM and the VA liveries are for MSFS. Updates for both simulators install themselves from <b>Settings &rsaquo; Updates</b>, with a window that shows the progress.</p>
+        </article>
+      </div>
+      <div class="manual-steps">
+        <article class="card reveal">
+          <h3>1. Install</h3>
+          <ol>
+            <li>Download for your simulator (below) and unzip it.</li>
+            <li>Close the simulator and run <b>Install-SmoothFlight-MSFS.exe</b> (or the X-Plane one).</li>
+            <li>Start the sim from the <b>Package Launcher</b> shortcut. The companion and SmoothFlight CM start with it.</li>
+            <li>Open <b>SmoothFlight</b> or <b>SmoothFlight CM</b> from the sim's toolbar.</li>
+            <li>For the AI features, click <b>AI (Ollama)</b> in the launcher once (or get <a href="https://ollama.com/download/windows">Ollama</a> yourself).</li>
+          </ol>
+        </article>
+        <article class="card reveal">
+          <h3>2. Set up your camera views</h3>
+          <ol>
+            <li>Load your aircraft. In SmoothFlight CM click <b>Free</b>.</li>
+            <li>Move with the <kbd>arrow keys</kbd>, <kbd>PgUp</kbd>/<kbd>PgDn</kbd> and the mouse wheel; hold the right mouse button to look around.</li>
+            <li>Press <kbd>Ctrl</kbd>+<kbd>Numpad 1</kbd>..<kbd>9</kbd> to save that view. Views you save with MSFS's own keys are added too.</li>
+            <li>Come back any time with <kbd>Numpad 1</kbd>..<kbd>9</kbd>. Chase, orbit, fly-by and tower are one click away.</li>
+          </ol>
+        </article>
+        <article class="card reveal">
+          <h3>3. Fly SmoothFlight VA</h3>
+          <ol>
+            <li>In the launcher click <b>VA Liveries</b>, then <b>Select all for my aircraft</b> and <b>Install selected</b>.</li>
+            <li>In MSFS pick your aircraft, open <b>Liveries</b> and choose <b>SmoothFlight VA</b>.</li>
+            <li>Open the <b>SmoothFlight VA</b> page in the panel to dispatch a flight.</li>
+            <li>Join at <a href="https://smoothflights.vercel.app/va">smoothflights.vercel.app/va</a>.</li>
+          </ol>
+        </article>
+      </div>
+      <div class="manual-cta reveal">
+        <a class="btn primary" href="manual.html">Read the full manual</a>
+        <a class="btn" href="manual.html#cm-views">Camera setup, step by step</a>
+        <a class="btn" href="#download">Download</a>
+        <p>Every picture in the manual is the real tool, in MSFS at Washington Dulles.</p>
+      </div>
+    </div>
+  </section>
   <section id="sims" class="band">
     <div class="wrap">
       <div class="section-head reveal"><span class="kicker">Two simulators</span><h2>Built for the way each sim works.</h2><p>Same navy-and-gold dashboard, the same menu, the same tools. Each version fits its simulator.</p></div>
@@ -354,7 +430,7 @@
       <div id="virtual-airline" class="section-head reveal"><span class="kicker">Virtual airline</span><h2>Fly with SmoothFlight VA.</h2><p>Open SmoothFlight VA inside MSFS or X-Plane 12 to browse the fleet, generate flights and a group flyout from your current airport, see active members on the map, and record your flights.</p></div>
       <div class="section-head reveal"><span class="kicker">New in 2.6</span><h2>SmoothFlight CM, VA liveries and a full manual.</h2><p><b>SmoothFlight CM</b> moves the MSFS camera for you: your own views 1-9 for every aircraft (saved for good, and your MSFS views are protected), plus chase, orbit, fly-by, tower and cinematic cameras. <b>VA liveries</b> install from the launcher for the aircraft you own. The launcher keeps Community on your SSD with the rest in a library, and updates now show their progress. Everything is explained in the <a href="manual.html">manual</a>.</p></div>
       <figure class="reveal" style="margin:0 0 34px"><img src="assets/manual/sim-crj200-side.jpg" alt="The SmoothFlight VA CRJ200 at Washington Dulles, filmed with the SmoothFlight CM orbit camera" loading="lazy" style="display:block;width:100%;border-radius:14px;border:1px solid rgba(115,143,189,.25)"></figure>
-      <div class="section-head reveal"><span class="kicker">Download</span><h2>Pick your simulator.</h2><p>Free, with a one-click installer. Version <span class="js-version">2.6.2</span>. New to SmoothFlight? Read the <a href="manual.html">manual</a>.</p></div>
+      <div class="section-head reveal"><span class="kicker">Download</span><h2>Pick your simulator.</h2><p>Free, with a one-click installer. Version <span class="js-version">2.6.3</span>. New to SmoothFlight? Read the <a href="manual.html">manual</a>.</p></div>
       <div class="chooser" role="group" aria-label="Choose a simulator">
         <button type="button" data-show="xplane" aria-pressed="false">X-Plane 12</button>
         <button type="button" data-show="msfs" aria-pressed="false">MSFS 2020 / 2024</button>
@@ -363,13 +439,13 @@
       <div class="downloads">
         <article class="card download" data-product="xplane">
           <h3>SmoothFlight for X-Plane 12</h3>
-          <div class="row"><span class="size js-size-xplane">Plug-in + companion + launcher</span><a class="btn primary js-link-xplane" href="https://github.com/pitchiluxe/smoothflight/releases/download/v2.6.2/SmoothFlight-XPlane12-2.6.2.zip">Download for X-Plane</a></div>
+          <div class="row"><span class="size js-size-xplane">Plug-in + companion + launcher</span><a class="btn primary js-link-xplane" href="https://github.com/pitchiluxe/smoothflight/releases/download/v2.6.3/SmoothFlight-XPlane12-2.6.3.zip">Download for X-Plane</a></div>
           <ol><li>Close X-Plane.</li><li>Unzip the download and double-click <b>Install-SmoothFlight-XPlane.exe</b>.</li><li>Start X-Plane from the new desktop shortcut and open <b>Plugins &rsaquo; SmoothFlight</b>.</li></ol>
           <p class="req">Windows 10/11 (64-bit) and X-Plane 12. XPlane Map Enhancement is optional.</p>
         </article>
         <article class="card download" data-product="msfs">
           <h3>SmoothFlight for MSFS 2020 &amp; 2024</h3>
-          <div class="row"><span class="size js-size-msfs">Panel + companion + launcher + SmoothFlight CM camera + VA liveries + manual</span><a class="btn primary js-link-msfs" href="https://github.com/pitchiluxe/smoothflight/releases/download/v2.6.2/SmoothFlight-MSFS-2.6.2.zip">Download for MSFS</a></div>
+          <div class="row"><span class="size js-size-msfs">Panel + companion + launcher + SmoothFlight CM camera + VA liveries + manual</span><a class="btn primary js-link-msfs" href="https://github.com/pitchiluxe/smoothflight/releases/download/v2.6.3/SmoothFlight-MSFS-2.6.3.zip">Download for MSFS</a></div>
           <ol><li>Close the simulator.</li><li>Unzip and double-click <b>Install-SmoothFlight-MSFS.exe</b>. It finds MSFS 2020 and/or 2024 (Store, Game Pass or Steam).</li><li>Start the companion from the desktop, then open SmoothFlight from the sim's toolbar.</li><li>For SmoothFlight VA paint, open the package launcher and click <b>VA Liveries</b>. See the <a href="manual.html">manual</a> to set up your camera views.</li></ol>
           <p class="req">Windows 10/11 (64-bit) and MSFS 2020 and/or 2024. Nothing else to install.</p>
         </article>
@@ -392,7 +468,7 @@
 
 <footer>
   <div class="wrap">
-    <span><strong>SmoothFlight</strong> &middot; Created by <strong>Erick Omari</strong> &middot; version <span class="js-version">2.6.2</span></span>
+    <span><strong>SmoothFlight</strong> &middot; Created by <strong>Erick Omari</strong> &middot; version <span class="js-version">2.6.3</span></span>
     <span><a href="https://github.com/pitchiluxe/smoothflight/releases">All releases</a> &middot; Not affiliated with Laminar Research or Microsoft.</span>
   </div>
 </footer>

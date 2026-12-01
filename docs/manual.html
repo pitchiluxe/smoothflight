@@ -65,6 +65,8 @@
   <a href="#launcher">Package launcher</a>
   <a href="#ssd">Community on an SSD</a>
   <a href="#panel">SmoothFlight panel</a>
+  <a href="#ife">Seat-back screen (IFE)</a>
+  <a href="#ai">Local AI (Ollama)</a>
   <a href="#cm">SmoothFlight CM camera</a>
   <a href="#cm-views">Set up your camera views</a>
   <a href="#cm-keys">CM keyboard shortcuts</a>
@@ -80,6 +82,8 @@
   <span class="badge">SmoothFlight 2.6</span>
   <h1>SmoothFlight manual</h1>
   <p class="lead">Everything in SmoothFlight in one place: the package launcher, the in-sim panel and desktop dashboard, the <strong>SmoothFlight CM</strong> camera manager, <strong>SmoothFlight VA</strong> with its liveries, and updates. Every picture on this page is the real tool, taken in Microsoft Flight Simulator at Washington Dulles (KIAD).</p>
+
+  <div class="card tip"><strong>One download, everything included.</strong> The MSFS download installs the package launcher, the companion, the SmoothFlight panels <em>and</em> the SmoothFlight CM camera together: CM's toolbar button and camera engine are installed automatically and start with the sim. You do not download or install the camera separately. The SmoothFlight VA liveries are added from the launcher's <strong>VA Liveries</strong> button, for the aircraft you own. Updates install everything again in one step.</div>
 
   <h2 id="install">Download and install</h2>
   <ol class="steps">
@@ -98,6 +102,7 @@
     <tr><td>Toolbar panels</td><td>In MSFS's top toolbar: SmoothFlight, Charts, Instructor, Video and <strong>SmoothFlight CM</strong>.</td></tr>
     <tr><td>Desktop dashboard</td><td>The same dashboard in your browser at <code>http://127.0.0.1:8080</code>, and SmoothFlight CM at <code>http://127.0.0.1:8080/cm.html</code> (great on a second screen).</td></tr>
     <tr><td>This manual</td><td>Opens from the launcher's <strong>Manual</strong> button, even offline.</td></tr>
+    <tr><td>Ollama (optional, free)</td><td>Not in the download: the local AI for the AI Instructor and pilot-log remarks. One click with the launcher's <strong>AI (Ollama)</strong> button, see <a href="#ai">Local AI</a>.</td></tr>
   </table>
 
   <h2 id="launcher">Package launcher</h2>
@@ -144,6 +149,21 @@
   <h3>Panel transparency and drop-down lists</h3>
   <p>In <strong>Settings &rarr; Panel transparency</strong>, drag the slider to see the simulator through the SmoothFlight panels. It applies right away and is remembered (the CM panel follows it too). Drop-down lists in the panels have their own scrollbar: drag it, click the track to jump a page, or use the mouse wheel.</p>
   <figure><img src="assets/manual/dash-settings.png" alt="Settings"><figcaption>Settings: updates, panel transparency, landing pop-up, the local AI model and more.</figcaption></figure>
+  <h3 id="ife">Seat-back screen (IFE)</h3>
+  <p>The passenger screen from a real airliner, over your simulator. On the panel's <strong>YouTube</strong> page click <strong>Seat-back screen (IFE)</strong>: it opens in its own window that you can drag, resize or put on a second monitor.</p>
+  <ul>
+    <li><strong>My Trip</strong>: the live moving map with your route, the aircraft, altitude, ground speed, distance and time to destination and arrival time. <strong>VIEW</strong> switches between the whole route, a close-up of the aircraft and the world. The route comes from your SimBrief plan (loaded by itself), or from your SmoothFlight VA booking.</li>
+    <li><strong>Movies</strong>: videos from your YouTube channels and the MSFS 2024, MSFS 2020, X-Plane 12 and funny aviation lists, played right in the screen.</li>
+    <li><strong>Live</strong>: live flight-sim streams.</li>
+    <li>Cabin messages appear by themselves: boarding, taxi, "We are starting our descent", landing shortly and arrival. Click one to close it; the power button blanks the screen.</li>
+  </ul>
+  <h3 id="ai">Local AI with Ollama (free)</h3>
+  <p>The <strong>AI Instructor</strong> (lessons and chat), <strong>pilot-log remarks</strong>, <strong>AI ReShade presets</strong> and <strong>airport briefings</strong> use <a href="https://ollama.com/download/windows">Ollama</a>, a free app that runs the AI privately on your own PC. Nothing is uploaded. Everything else in SmoothFlight works without it.</p>
+  <ol class="steps">
+    <li>In the package launcher click <strong>AI (Ollama)</strong> and answer <strong>Yes</strong>. It installs Ollama and downloads the recommended model (llama3.2, about 2 GB) in a window that shows the progress. If Ollama is already installed, the button only offers the model download.</li>
+    <li>Or install it yourself from <a href="https://ollama.com/download/windows">ollama.com/download</a>, then run <code>ollama pull llama3.2</code>.</li>
+    <li>In SmoothFlight <strong>Settings</strong>, pick the model. SmoothFlight starts Ollama by itself when an AI feature needs it.</li>
+  </ol>
 
   <h2 id="cm">SmoothFlight CM: camera manager</h2>
   <p>SmoothFlight CM moves the MSFS camera for you: your own saved views for every aircraft, plus chase, orbit, fly-by, tower and cinematic cameras with smooth transitions. Open it from the <strong>SmoothFlight CM</strong> toolbar button (camera icon), or at <code>http://127.0.0.1:8080/cm.html</code> on another screen.</p>
@@ -170,9 +190,9 @@
   <ol class="steps" style="margin-top:12px">
     <li>Load your aircraft and open the SmoothFlight CM panel.</li>
     <li>Click <strong>Free</strong>.</li>
-    <li>Move the camera with the <strong>arrow keys</strong> (forward, back, left, right), <strong>Page Up / Page Down</strong> (up, down) and the <strong>mouse wheel</strong> (in and out), just like the MSFS camera. You can also use the <strong>Move</strong> and <strong>Look</strong> pads (hold a button to keep moving). <strong>Step</strong> sets how far each press goes: Fine for small cockpit moves, Large outside.</li>
+    <li>Move the camera with the <strong>arrow keys</strong> (forward, back, left, right), <strong>Page Up / Page Down</strong> (up, down) and the <strong>mouse wheel</strong> (in and out). <strong>Hold the right mouse button</strong> and move the mouse to look around. You can also use the <strong>Move</strong> and <strong>Look</strong> pads (hold a button to keep moving). <strong>Step</strong> sets how far each press goes: Fine for small cockpit moves, Large outside.</li>
     <li>Type a name in the <strong>Name</strong> box (for example "Overhead panel").</li>
-    <li>Press <kbd>Ctrl</kbd>+<kbd>1</kbd>..<kbd>9</kbd> (or <strong>Save</strong> on a slot) to save it to that view. Done: press <strong>Go</strong> on that slot, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd>..<kbd>9</kbd>, to come back to it any time.</li>
+    <li>Press <kbd>Ctrl</kbd>+<kbd>Numpad 1</kbd>..<kbd>9</kbd> (or <strong>Save</strong> on a slot) to save it to that view. Done: press <kbd>Numpad 1</kbd>..<kbd>9</kbd> (or <strong>Go</strong> on that slot) to come back to it any time.</li>
   </ol></div>
   <div class="card"><strong>Way 2: with MSFS's own keys</strong>
   <ol class="steps" style="margin-top:12px">
@@ -188,16 +208,15 @@
   <h3 id="cm-keys">Keyboard shortcuts (while MSFS is in front)</h3>
   <table>
     <tr><th>Keys</th><th>Action</th></tr>
-    <tr><td>Arrows, <kbd>PgUp</kbd>/<kbd>PgDn</kbd></td><td>Move the camera while CM has it (otherwise they move the MSFS camera as usual)</td></tr>
-    <tr><td>Mouse wheel</td><td>In and out (chase and orbit: distance)</td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd>..<kbd>9</kbd></td><td>Save the camera to view 1-9</td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd>..<kbd>9</kbd></td><td>Go to view 1-9</td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd>..<kbd>9</kbd></td><td>Save the current camera to view 1-9</td></tr>
+    <tr><td><kbd>Numpad 1</kbd>..<kbd>9</kbd></td><td>Go to view 1-9</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Numpad 1</kbd>..<kbd>9</kbd></td><td>Save the camera to view 1-9</td></tr>
+    <tr><td>Arrows, <kbd>PgUp</kbd>/<kbd>PgDn</kbd></td><td>Move the camera while CM has it (orbit: swing and zoom; chase: distance and height)</td></tr>
+    <tr><td>Hold the right mouse button + move</td><td>Look around</td></tr>
+    <tr><td>Mouse wheel</td><td>In and out (chase and orbit: distance). Over the CM panel the wheel only scrolls the panel.</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> / <kbd>C</kbd> / <kbd>O</kbd> / <kbd>F</kbd> / <kbd>T</kbd> / <kbd>M</kbd></td><td>Free / Chase / Orbit / Fly-by / Tower / Cinematic</td></tr>
     <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>0</kbd></td><td>Back to the MSFS camera</td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+arrows, <kbd>PgUp</kbd>/<kbd>PgDn</kbd></td><td>Move the camera (orbit: swing and zoom; chase: distance and height)</td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+arrows</td><td>Look around</td></tr>
   </table>
+  <p>Works with Num Lock on or off.</p>
   <h3>CM settings</h3>
   <p>Chase distance, height and swing; orbit speed; cinematic shot length; transition time; and <strong>Camera motion</strong> with its strength: with an engine running the camera hums with the engines, shakes on the runway and (in the cockpit) sways with G-forces. With the engines off it stays perfectly still. If the horizon ever tilts the wrong way in chase or orbit, tick <strong>Flip camera roll</strong>.</p>
 
