@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmoothFlight manual: launcher, companion, SmoothFlight CM camera, VA and liveries</title>
+<meta name="description" content="How to install and use SmoothFlight for MSFS 2020 / 2024 and X-Plane 12: the package launcher, the in-sim panel and desktop dashboard, the SmoothFlight CM camera manager, SmoothFlight VA and its liveries, and updates. Created by Erick Omari.">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #0b1220; color: #edf2fa; font: 16px/1.65 "Segoe UI", system-ui, sans-serif; }
+  a { color: #e7c27a; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(12, 20, 37, .92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(115, 143, 189, .16); }
+  header .bar { display: flex; align-items: center; max-width: 1240px; margin: 0 auto; padding: 0 24px; height: 62px; }
+  .brand { display: flex; align-items: center; margin-right: auto; color: #edf2fa; text-decoration: none; font-size: 20px; font-weight: 700; }
+  .brand b { color: #e7c27a; }
+  .mark { display: grid; place-items: center; width: 34px; height: 34px; margin-right: 10px; border-radius: 10px; background: linear-gradient(145deg, #e6c486, #b88d4a); color: #111827; }
+  header nav a { margin-left: 22px; color: #a9b6cb; font-size: 14px; font-weight: 600; text-decoration: none; }
+  header nav a:hover { color: #fff; }
+  .layout { display: flex; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  aside { position: sticky; top: 62px; align-self: flex-start; width: 250px; flex: 0 0 250px; max-height: calc(100vh - 62px); overflow-y: auto; padding: 28px 20px 28px 0; }
+  aside a { display: block; padding: 5px 10px; border-radius: 7px; color: #a9b6cb; font-size: 14px; text-decoration: none; }
+  aside a:hover { background: #18243b; color: #fff; }
+  aside .group { margin: 16px 0 4px 10px; color: #6f809d; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  main { flex: 1 1 auto; min-width: 0; padding: 28px 0 80px 28px; border-left: 1px solid rgba(115, 143, 189, .14); }
+  h1 { margin: 6px 0 10px; font-size: 38px; letter-spacing: -.02em; }
+  h2 { margin: 56px 0 12px; padding-top: 8px; font-size: 28px; letter-spacing: -.01em; }
+  h3 { margin: 30px 0 8px; font-size: 20px; color: #f2c97d; }
+  p, li { color: #b8c4d8; }
+  .lead { font-size: 18px; color: #c9d6ea; }
+  figure { margin: 18px 0 8px; }
+  figure img { display: block; max-width: 100%; border: 1px solid #22324f; border-radius: 10px; box-shadow: 0 14px 40px rgba(0, 0, 0, .35); }
+  figcaption { margin-top: 8px; color: #7f91ae; font-size: 13px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .card { margin: 16px 0; padding: 16px 18px; border: 1px solid #22324f; border-radius: 10px; background: #111b2e; }
+  .card.tip { border-color: rgba(231, 194, 122, .45); }
+  .card.warn { border-color: rgba(248, 113, 113, .45); }
+  .card strong { color: #edf2fa; }
+  ol.steps { counter-reset: s; list-style: none; padding: 0; }
+  ol.steps > li { position: relative; margin: 0 0 12px; padding-left: 42px; }
+  ol.steps > li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #f28c28; color: #0b1220; font-weight: 800; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid #1c2840; text-align: left; vertical-align: top; }
+  th { color: #e7c27a; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  td:first-child { white-space: nowrap; color: #edf2fa; }
+  kbd { padding: 2px 7px; border: 1px solid #304462; border-bottom-width: 2px; border-radius: 5px; background: #18243b; color: #edf2fa; font: 13px Consolas, monospace; }
+  code { padding: 1px 6px; border-radius: 5px; background: #18243b; color: #f2c97d; font: 14px Consolas, monospace; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #18243b; color: #e7c27a; font-size: 12px; font-weight: 700; }
+  footer { padding: 30px 24px; border-top: 1px solid #1c2840; color: #6f809d; text-align: center; font-size: 14px; }
+  @media (max-width: 900px) { aside { display: none; } main { padding-left: 0; border: 0; } .grid2 { grid-template-columns: 1fr; } header nav { display: none; } }
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="index.html"><span class="mark">&#9992;</span>Smooth<b>Flight</b>&nbsp;<span style="color:#7f91ae;font-weight:500">Manual</span></a>
+  <nav><a href="index.html">Home</a><a href="index.html#download">Download</a><a href="#cm">Camera (CM)</a><a href="#liveries">Liveries</a><a href="#updates">Updates</a></nav>
+</div></header>
+
+<div class="layout">
+<aside>
+  <div class="group">Start</div>
+  <a href="#install">Download and install</a>
+  <a href="#whats-installed">What gets installed</a>
+  <div class="group">MSFS tools</div>
+  <a href="#launcher">Package launcher</a>
+  <a href="#ssd">Community on an SSD</a>
+  <a href="#panel">SmoothFlight panel</a>
+  <a href="#cm">SmoothFlight CM camera</a>
+  <a href="#cm-views">Set up your camera views</a>
+  <a href="#cm-keys">CM keyboard shortcuts</a>
+  <a href="#va">SmoothFlight VA</a>
+  <a href="#liveries">VA liveries</a>
+  <div class="group">Everyday</div>
+  <a href="#updates">Updates</a>
+  <a href="#xplane">X-Plane 12</a>
+  <a href="#help">Troubleshooting</a>
+</aside>
+
+<main>
+  <span class="badge">SmoothFlight 2.6</span>
+  <h1>SmoothFlight manual</h1>
+  <p class="lead">Everything in SmoothFlight in one place: the package launcher, the in-sim panel and desktop dashboard, the <strong>SmoothFlight CM</strong> camera manager, <strong>SmoothFlight VA</strong> with its liveries, and updates. Every picture on this page is the real tool, taken in Microsoft Flight Simulator at Washington Dulles (KIAD).</p>
+
+  <h2 id="install">Download and install</h2>
+  <ol class="steps">
+    <li>Go to the <a href="index.html#download">download section</a> and pick <strong>MSFS 2020 / 2024</strong> or <strong>X-Plane 12</strong>.</li>
+    <li>Unzip the download anywhere (your Downloads folder is fine).</li>
+    <li>Close the simulator, then double-click <code>Install-SmoothFlight-MSFS.exe</code> (or <code>Install-SmoothFlight-XPlane.exe</code>). The installer finds your simulator and its Community folder by itself.</li>
+    <li>Two shortcuts appear on your desktop: the <strong>Package Launcher</strong> and the <strong>SmoothFlight Companion</strong>. Start the simulator from the launcher from now on.</li>
+  </ol>
+  <div class="card tip"><strong>Tip.</strong> Windows may ask once whether to run a program from the internet. Choose <em>More info</em> and <em>Run anyway</em>. SmoothFlight never needs your password.</div>
+
+  <h3 id="whats-installed">What gets installed (MSFS)</h3>
+  <table>
+    <tr><th>Part</th><th>What it does</th></tr>
+    <tr><td>Package launcher</td><td>Chooses which Community packages load, keeps them on your fastest drive, installs VA liveries and starts MSFS.</td></tr>
+    <tr><td>Companion</td><td>Runs next to the sim (tray icon). It reads live flight data, powers the panels and the desktop dashboard, and runs SmoothFlight CM.</td></tr>
+    <tr><td>Toolbar panels</td><td>In MSFS's top toolbar: SmoothFlight, Charts, Instructor, Video and <strong>SmoothFlight CM</strong>.</td></tr>
+    <tr><td>Desktop dashboard</td><td>The same dashboard in your browser at <code>http://127.0.0.1:8080</code>, and SmoothFlight CM at <code>http://127.0.0.1:8080/cm.html</code> (great on a second screen).</td></tr>
+    <tr><td>This manual</td><td>Opens from the launcher's <strong>Manual</strong> button, even offline.</td></tr>
+  </table>
+
+  <h2 id="launcher">Package launcher</h2>
+  <p>The launcher decides which Community packages MSFS loads. Fewer packages means a much faster start: load only what today's flight needs.</p>
+  <figure><img src="assets/manual/launcher.jpg" alt="SmoothFlight MSFS package launcher"><figcaption>The package launcher: profiles on the left, packages grouped by region and type on the right.</figcaption></figure>
+  <ol class="steps">
+    <li><strong>Pick a profile</strong> on the left, or tick packages yourself. Use the search box or the Scenery, Aircraft and Liveries filters to find one fast.</li>
+    <li>To fly to an add-on airport, search its code (for example <code>kiad</code>), tick it, and it loads next time. Untick it after the flight.</li>
+    <li>Click <strong>Start MSFS</strong>, or <strong>Launch Map Enhancement</strong> if you use Map Enhancement. <strong>Apply only</strong> saves the selection without starting the sim.</li>
+    <li>Save a selection you use often with <strong>Save profile</strong> (for example "VA Airliners + USA East").</li>
+  </ol>
+  <h3>Options</h3>
+  <table>
+    <tr><td>Start SmoothFlight companion</td><td>Starts the companion with the sim (needed for the panels).</td></tr>
+    <tr><td>Start SmoothFlight CM</td><td>Starts the camera manager with the sim (it runs inside the companion).</td></tr>
+    <tr><td>Link sceneries instead of copying them</td><td>See the next section. Turning a scenery on becomes instant and uses no SSD space.</td></tr>
+    <tr><td>Free memory before launch</td><td>Trims memory used by other programs before MSFS starts.</td></tr>
+    <tr><td>Close apps before launch</td><td>Closes the apps you choose (browsers, launchers) so MSFS gets the memory.</td></tr>
+  </table>
+
+  <h3 id="ssd">Community on an SSD, the library on a big drive</h3>
+  <p>MSFS starts much faster when Community is on an SSD. The launcher can keep the packages you fly with on the SSD and everything else in a <strong>library</strong> on a large hard drive:</p>
+  <ul>
+    <li>Turning a package <strong>on</strong> copies it from the library to the SSD. The launcher shows what it is copying and how many GB are done. Keep the window open until it finishes.</li>
+    <li>Turning it <strong>off</strong> moves it back to the library. Every copy is checked before the original is removed, so nothing is lost.</li>
+    <li>Before copying, the launcher checks the SSD has room (keeping 10 GB spare). If not, it says so and moves nothing.</li>
+    <li>With <strong>Link sceneries instead of copying them</strong> ticked, sceneries are linked from the library instead: instant, no SSD space, the airport loads from the library drive.</li>
+  </ul>
+  <div class="card tip"><strong>Example.</strong> The pictures in this manual come from a PC where Community lives on a 500 GB SSD with about 100 airliners and tools, and 1,100+ sceneries wait in the library on a USB drive. MSFS went from 30-40 minutes to about 14 minutes from Start to the cockpit.</div>
+
+  <h2 id="panel">SmoothFlight panel and desktop dashboard</h2>
+  <p>Open the <strong>SmoothFlight</strong> button in MSFS's toolbar (or <code>http://127.0.0.1:8080</code> in your browser). The menu on the left groups everything:</p>
+  <figure><img src="assets/manual/dash-overview.png" alt="SmoothFlight overview"><figcaption>Overview, live at Dulles: FPS, frame timing, VRAM and system load.</figcaption></figure>
+  <div class="grid2">
+    <figure><img src="assets/manual/dash-atc.png" alt="ATC radio"><figcaption><strong>ATC Radio</strong>: every frequency for an airport. Click one to tune COM1 or COM2 in the cockpit.</figcaption></figure>
+    <figure><img src="assets/manual/dash-traffic.png" alt="Online traffic"><figcaption><strong>Online Traffic</strong>: VATSIM and IVAO aircraft. Click a plane for its route and details.</figcaption></figure>
+    <figure><img src="assets/manual/dash-checklists.png" alt="Checklists"><figcaption><strong>Checklists</strong>: follow your flight phase automatically.</figcaption></figure>
+    <figure><img src="assets/manual/dash-instructor.png" alt="Instructor"><figcaption><strong>Instructor</strong>: lessons, questions and airport charts (runs on your PC).</figcaption></figure>
+    <figure><img src="assets/manual/dash-graphics.png" alt="Graphics and FPS"><figcaption><strong>Graphics &amp; FPS</strong>: presets for your PC and an FPS target.</figcaption></figure>
+    <figure><img src="assets/manual/dash-weather.png" alt="Weather"><figcaption><strong>Weather</strong>: conditions at your position and the nearest airport.</figcaption></figure>
+    <figure><img src="assets/manual/dash-pilotlog.png" alt="Pilot log"><figcaption><strong>Pilot Log</strong>: every flight and landing rate, recorded automatically.</figcaption></figure>
+    <figure><img src="assets/manual/dash-memory.png" alt="Memory"><figcaption><strong>Memory</strong>: what uses your RAM, and a one-click trim.</figcaption></figure>
+  </div>
+  <h3>Panel transparency and drop-down lists</h3>
+  <p>In <strong>Settings &rarr; Panel transparency</strong>, drag the slider to see the simulator through the SmoothFlight panels. It applies right away and is remembered (the CM panel follows it too). Drop-down lists in the panels have their own scrollbar: drag it, click the track to jump a page, or use the mouse wheel.</p>
+  <figure><img src="assets/manual/dash-settings.png" alt="Settings"><figcaption>Settings: updates, panel transparency, landing pop-up, the local AI model and more.</figcaption></figure>
+
+  <h2 id="cm">SmoothFlight CM: camera manager</h2>
+  <p>SmoothFlight CM moves the MSFS camera for you: your own saved views for every aircraft, plus chase, orbit, fly-by, tower and cinematic cameras with smooth transitions. Open it from the <strong>SmoothFlight CM</strong> toolbar button (camera icon), or at <code>http://127.0.0.1:8080/cm.html</code> on another screen.</p>
+  <figure><img src="assets/manual/cm-desktop.png" alt="SmoothFlight CM" style="max-width:640px"><figcaption>SmoothFlight CM: your views 1-9 for this aircraft, the camera modes, the move/look pad and the settings.</figcaption></figure>
+  <h3>Camera modes</h3>
+  <table>
+    <tr><th>Mode</th><th>What you see</th></tr>
+    <tr><td>Free</td><td>Move the camera anywhere with the pad or the keys, then save it to a view.</td></tr>
+    <tr><td>Chase</td><td>Behind the aircraft. It swings out in turns like a chase plane. Set the distance and height in Settings.</td></tr>
+    <tr><td>Orbit</td><td>Circles the aircraft. Arrows swing round, forward/back zooms in and out.</td></tr>
+    <tr><td>Fly-by</td><td>A fixed spot ahead of you: the aircraft flies past, then the camera jumps ahead again.</td></tr>
+    <tr><td>Tower</td><td>From above the nearest airport, following your aircraft.</td></tr>
+    <tr><td>Cinematic</td><td>Cycles through chase, fly-by, orbit and tower shots.</td></tr>
+    <tr><td>Back to MSFS</td><td>Hands the camera back to the normal MSFS cockpit view.</td></tr>
+  </table>
+  <div class="grid2">
+    <figure><img src="assets/manual/sim-crj200-side.jpg" alt="Orbit camera"><figcaption>Orbit camera around the SmoothFlight VA CRJ200 at Dulles.</figcaption></figure>
+    <figure><img src="assets/manual/sim-crj200-tail.jpg" alt="Orbit camera rear"><figcaption>Swing the orbit round with the arrows.</figcaption></figure>
+  </div>
+
+  <h3 id="cm-views">Set up your camera views (step by step)</h3>
+  <p>Your views are saved <strong>per aircraft type</strong> (every livery of that aircraft shares them) and kept for good. There are two ways to make them.</p>
+  <div class="card"><strong>Way 1: with SmoothFlight CM</strong>
+  <ol class="steps" style="margin-top:12px">
+    <li>Load your aircraft and open the SmoothFlight CM panel.</li>
+    <li>Click <strong>Free</strong>.</li>
+    <li>Use <strong>Move</strong> (forward, back, left, right, Up, Down) and <strong>Look</strong> to place the camera. Hold a button to keep moving. <strong>Step</strong> sets how far each press goes: Fine for small cockpit moves, Large outside.</li>
+    <li>Type a name in the <strong>Name</strong> box (for example "Overhead panel").</li>
+    <li>Press <strong>Save</strong> on a slot (View 1-9). Done: press <strong>Go</strong> on that slot, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd>..<kbd>9</kbd>, to come back to it any time.</li>
+  </ol></div>
+  <div class="card"><strong>Way 2: with MSFS's own keys</strong>
+  <ol class="steps" style="margin-top:12px">
+    <li>Set up the view with the normal MSFS camera.</li>
+    <li>Save it with MSFS's custom camera keys (by default <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+number, or the key you set in MSFS controls).</li>
+    <li>SmoothFlight CM notices the new view, adds it to <strong>My views</strong> for that aircraft and keeps a protected copy. The first time CM sees an aircraft, it loads all the MSFS views you already saved for it.</li>
+  </ol></div>
+  <figure><img src="assets/manual/sim-cockpit-view.jpg" alt="A saved cockpit view"><figcaption>One of the pilot's saved cockpit views, recalled by SmoothFlight CM.</figcaption></figure>
+  <h3>Your MSFS views are protected</h3>
+  <p>MSFS keeps saved views in one file per aircraft and rewrites it whenever you save one, so a crash can wipe them. SmoothFlight CM keeps copies. In <strong>MSFS saved views</strong> (at the bottom of the CM panel) each aircraft shows how many views MSFS has now and how many are in the safe copy:</p>
+  <ul><li><strong>Restore</strong> puts the fuller copy back (reload the aircraft in MSFS to use it).</li><li><strong>Import to my views</strong> copies an aircraft's MSFS views into SmoothFlight CM.</li></ul>
+
+  <h3 id="cm-keys">Keyboard shortcuts (while MSFS is in front)</h3>
+  <table>
+    <tr><th>Keys</th><th>Action</th></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd>..<kbd>9</kbd></td><td>Go to view 1-9</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd>..<kbd>9</kbd></td><td>Save the current camera to view 1-9</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> / <kbd>C</kbd> / <kbd>O</kbd> / <kbd>F</kbd> / <kbd>T</kbd> / <kbd>M</kbd></td><td>Free / Chase / Orbit / Fly-by / Tower / Cinematic</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>0</kbd></td><td>Back to the MSFS camera</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+arrows, <kbd>PgUp</kbd>/<kbd>PgDn</kbd></td><td>Move the camera (orbit: swing and zoom; chase: distance and height)</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+arrows</td><td>Look around</td></tr>
+  </table>
+  <h3>CM settings</h3>
+  <p>Chase distance, height and swing; orbit speed; cinematic shot length; transition time; and <strong>Cockpit motion</strong> (the head moves with G-forces and shakes on the runway) with its strength. If the horizon ever tilts the wrong way in chase or orbit, tick <strong>Flip camera roll</strong>.</p>
+
+  <h2 id="va">SmoothFlight VA</h2>
+  <p>The <strong>SmoothFlight VA</strong> page in the panel is the virtual airline: hubs and fleet, dispatch with SimBrief, a live flight desk with route map and timer. Join and manage your pilot account at <a href="https://smoothflights.vercel.app/va">smoothflights.vercel.app/va</a>.</p>
+  <figure><img src="assets/manual/dash-va.png" alt="SmoothFlight VA"><figcaption>SmoothFlight VA: fleet, dispatch and the flight desk.</figcaption></figure>
+
+  <h3 id="liveries">VA liveries</h3>
+  <p>SmoothFlight VA paint (white with the navy and gold cheatline, the SmoothFlight name and the gold crest on the tail) is available for: PMDG 737-600/800/900 and 777 family, Fenix A320, FlyByWire A320neo and A380, Headwind A330-900neo, iniBuilds A350, LVFR A318-A321, Aerosoft CRJ550-1000, VirtualCol E-Jets, CRJ200 and A220, Captain Sim 767 and 777, BlueBird 757 and RHDSim 767.</p>
+  <figure><img src="assets/manual/launcher-liveries.jpg" alt="VA liveries window" style="max-width:640px"><figcaption>The launcher's VA Liveries window.</figcaption></figure>
+  <ol class="steps">
+    <li>In the package launcher, click <strong>VA Liveries</strong>.</li>
+    <li>Click <strong>Select all for my aircraft</strong>. Only liveries for aircraft you own can be ticked; the others say which aircraft they need.</li>
+    <li>Click <strong>Install selected</strong>. Each livery downloads (with progress), is checked, and installs next to its aircraft.</li>
+    <li>Start MSFS, choose the aircraft, open <strong>Liveries</strong> and pick <strong>SmoothFlight VA</strong>.</li>
+  </ol>
+  <div class="card tip"><strong>Where is my livery?</strong> A livery only shows when its aircraft is turned on in the launcher. If the aircraft is in your library, the livery goes there too: turn both on.</div>
+
+  <h2 id="updates">Updates</h2>
+  <p>SmoothFlight checks for updates by itself (<strong>Settings &rarr; Updates</strong>, or <strong>Check now</strong>). When one is ready, click <strong>Update</strong>. A small SmoothFlight window shows each step:</p>
+  <figure><img src="assets/manual/updater.jpg" alt="SmoothFlight updater" style="max-width:460px"><figcaption>The updater downloading a new version.</figcaption></figure>
+  <ol class="steps">
+    <li><strong>Downloading</strong>, with the MB done and the percentage.</li>
+    <li><strong>Checking the download</strong> against its published checksum.</li>
+    <li><strong>Installing</strong>: the companion closes and reopens on the new version (the panel reconnects by itself). No console windows open.</li>
+    <li>A message says the version is installed. If MSFS is running, the new in-sim panels appear the next time it starts.</li>
+  </ol>
+  <p>If something goes wrong the window says what, in plain words. You can always download the latest version from the <a href="index.html#download">download section</a> and run its installer instead.</p>
+
+  <h2 id="xplane">X-Plane 12</h2>
+  <p>The X-Plane download installs the SmoothFlight plug-in into X-Plane's <code>Resources\plugins</code> folder, the X-Plane package launcher (which turns scenery packs on and off) and the companion. The dashboard works the same way in X-Plane. SmoothFlight CM and the VA liveries are for MSFS.</p>
+
+  <h2 id="help">Troubleshooting</h2>
+  <h3>The panel says "Companion offline"</h3>
+  <p>Start the <strong>SmoothFlight Companion</strong> from the desktop shortcut, or tick <em>Start SmoothFlight companion</em> in the launcher. Then click <strong>Reconnect</strong>.</p>
+  <h3>The launcher says "Not Responding" after I turned packages on</h3>
+  <p>It is copying packages from the library drive to the SSD. The status line shows progress. Leave it open; large airports take a minute or more each from a USB drive.</p>
+  <h3>A VA livery does not appear in MSFS</h3>
+  <p>Make sure its aircraft is turned on in the launcher, and restart MSFS (MSFS reads liveries when it starts).</p>
+  <h3>A CM camera shows only sky or the wrong place</h3>
+  <p>Press <strong>Back to MSFS</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>0</kbd>), then re-save the view with Free and Save. Saved views from older versions are corrected automatically.</p>
+  <h3>My MSFS camera views disappeared</h3>
+  <p>Open SmoothFlight CM, scroll to <strong>MSFS saved views</strong>, and click <strong>Restore</strong> next to the aircraft. Reload the aircraft in MSFS.</p>
+</main>
+</div>
+<footer>SmoothFlight &middot; Created by Erick Omari &middot; <a href="index.html">smoothflight home</a></footer>
+</body>
+</html>
